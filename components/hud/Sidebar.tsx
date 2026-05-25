@@ -2,12 +2,11 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
-import { 
-  LayoutDashboard, 
-  Video, 
-  PhoneCall, 
-  BarChart3, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Video,
+  BarChart3,
+  Settings,
   History,
   Activity
 } from "lucide-react";
@@ -17,7 +16,6 @@ import { usePathname } from "next/navigation";
 const menuItems = [
   { icon: LayoutDashboard, label: "Overview", href: "/" },
   { icon: Video, label: "Live View", href: "/live" },
-  { icon: PhoneCall, label: "Integrasi 110", href: "/110", alert: true },
   { icon: BarChart3, label: "Analytics", href: "/analytics" },
   { icon: History, label: "Archive", href: "/archive" },
   { icon: Settings, label: "Settings", href: "/settings" },
@@ -56,11 +54,7 @@ export function Sidebar() {
             >
               <item.icon className={cn("w-5 h-5", isActive ? "neon-text" : "group-hover:neon-text")} />
               <span className="font-medium text-sm tracking-wide">{item.label}</span>
-              
-              {item.alert && (
-                <span className="absolute right-4 w-2 h-2 rounded-full bg-red-500 pulse-emergency" />
-              )}
-              
+
               {isActive && (
                 <div className="absolute left-0 w-1 h-6 bg-primary rounded-r-full" />
               )}

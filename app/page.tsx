@@ -1,7 +1,6 @@
 "use client";
 
 import { CctvViewport } from "@/components/hud/CctvViewport";
-import { CallLogDashboard } from "@/components/hud/CallLogDashboard";
 import { AnalyticsHub } from "@/components/hud/AnalyticsHub";
 import { motion } from "framer-motion";
 import { Info, Activity, ShieldAlert } from "lucide-react";
@@ -9,13 +8,13 @@ import { Info, Activity, ShieldAlert } from "lucide-react";
 export default function Home() {
   return (
     <div className="space-y-6">
-      {/* Top Section: Live Feed and 110 Integration */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* Top Section: Live Feed */}
+      <div className="grid grid-cols-1 gap-6">
         {/* Main CCTV Feed */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-8 space-y-4"
+          className="space-y-4"
         >
           <div className="flex items-center justify-between px-1">
             <h2 className="text-primary font-bold tracking-[0.2em] text-sm flex items-center gap-3">
@@ -55,16 +54,6 @@ export default function Home() {
               <p className="text-xs font-bold text-emerald-400 uppercase">ACTIVE / SECURE</p>
             </div>
           </div>
-        </motion.div>
-
-        {/* 110 Call Log Dashboard */}
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2 }}
-          className="lg:col-span-4 hud-glass rounded-xl p-5 border-l-primary/30"
-        >
-          <CallLogDashboard />
         </motion.div>
       </div>
 
